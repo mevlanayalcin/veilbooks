@@ -1,0 +1,31 @@
+{
+  "name": "veilbooks-web",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -b"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "5.108.7",
+    "@zama-fhe/react-sdk": "3.9.2",
+    "@zama-fhe/sdk": "3.9.2",
+    "lucide-react": "0.511.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "viem": "2.58.13",
+    "wagmi": "3.7.12"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.5",
+    "@types/react": "19.1.0",
+    "@types/react-dom": "19.1.0",
+    "@vitejs/plugin-react": "4.7.0",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3",
+    "vite": "6.4.6"
+  }
+}

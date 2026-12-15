@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink-950: #070910;
+  --color-ink-900: #0b0e14;
+  --color-ink-850: #0f131c;
+  --color-ink-800: #141926;
+  --color-ink-700: #1c2333;
+  --color-ink-600: #2a3346;
+  --color-slate-veil: #8b96ab;
+  --color-gold-400: #f0b429;
+  --color-gold-500: #d99b16;
+  --color-teal-400: #3ecfb2;
+  --color-rust-400: #e2685f;
+  --font-ledger: "IBM Plex Mono", "SFMono-Regular", ui-monospace, monospace;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    background:
+      radial-gradient(1100px 620px at 82% -12%, rgba(240, 180, 41, 0.09), transparent 62%),
+      radial-gradient(900px 520px at 4% 4%, rgba(62, 207, 178, 0.07), transparent 58%),
+      var(--color-ink-950);
+    color: #e7ecf5;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: rgba(240, 180, 41, 0.28);
+  }
+
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+}
+
+@layer components {
+  .ledger-grid {
+    background-image:
+      linear-gradient(to right, rgba(139, 150, 171, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(139, 150, 171, 0.08) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .cipher {
+    letter-spacing: 0.16em;
+  }
+}
