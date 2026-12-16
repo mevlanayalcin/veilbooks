@@ -55,5 +55,5 @@ Verified in Foundry & Vite build: `forge build` clean, 16/16 FHEVM tests (incl. 
 
 **8/**
 VeilBooks — public settlement, private books.
-Built by @mevlanayalcin for the BNB Chain Privacy Hackathon (Zama track).
+Built by @birmorvanpir for the BNB Chain Privacy Hackathon (Zama track).
 #BNBPrivacyHackathon #Zama #FHE #BNBChain

@@ -4,7 +4,7 @@ Confidential corporate treasury, encrypted batch payroll, sealed-bid contractor 
 selective-disclosure compliance on **BNB Smart Chain Testnet (chainId 97)** using **Zama FHEVM**
 and real **ERC-7984 (`cUSDCMock`)** token custody.
 
-Individual project by **Mevlana Yalcin** ([@mevlanayalcin](https://x.com/mevlanayalcin) · `mevlanayalcin@gmail.com`).
+Individual project by **Mevlana Yalcin** ([@birmorvanpir](https://x.com/birmorvanpir) · `mevlanayalcin@gmail.com`).
 
 > **Status:** Contracts are verified on TestFhevm (16/16 tests pass) and the frontend passes
 > `tsc -b`, `vite build`, and the Node `@zama-fhe/sdk` BSC Testnet config smoke test
