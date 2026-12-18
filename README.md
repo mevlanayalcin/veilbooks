@@ -8,7 +8,7 @@ Individual project by **Mevlana Yalcin** ([@birmorvanpir](https://x.com/birmorva
 
 > **Live BSC Testnet Status:**
 > - **Deployed Contract (`chainId 97`):** [`0x9c9cD521df417097642BB2c257Ad5E8aFFbA218F`](https://testnet.bscscan.com/address/0x9c9cD521df417097642BB2c257Ad5E8aFFbA218F) (Block `148877069`, `3,776,436` gas)
-> - **Sourcify Full Match (`creationMatch` + `runtimeMatch`):** [`matchId=62289602`](https://repo.sourcify.dev/97/0x9c9cD521df417097642BB2c257Ad5E8aFFbA218F)
+> - **Sourcify Verified Match (`creationMatch=match` + `runtimeMatch=match`):** [`matchId=62289602`](https://repo.sourcify.dev/97/0x9c9cD521df417097642BB2c257Ad5E8aFFbA218F)
 > - **Live Web Demo (Wallet-Free Proof Tab + Live FHEVM + Offline Walkthrough):** [https://mevlanayalcin.github.io/veilbooks/](https://mevlanayalcin.github.io/veilbooks/)
 > - **Live On-Chain Proof:** **18 verified BSC Testnet transactions**, including **dual Zama KMS solvency attestations** — Epoch 0 (`solvent=true`) AND Epoch 1 (`solvent=false` branchless zero-revert no-op) — real ERC-7984 salary & tax reserve payouts, auditor ACL grant/revocation, and both in-budget (`RFP #1`) and over-budget fail-closed (`RFP #2`) sealed-bid escrows.
 > - **Verification:** **20/20** Foundry FHEVM tests pass (`test/VeilBooks.t.sol` + `test/VeilBooks.security.t.sol`, including multi-org custody conservation fuzzing and 1–5 employee HCU scaling matrix), plus `tsc -b`, `vite build`, and live RPC `scripts/smoke.mjs`.
@@ -62,7 +62,7 @@ Vite + Tailwind v4.
 
 | Contract / Endpoint | Address / Reference |
 | --- | --- |
-| `VeilBooks` (Immutable, Sourcify Full Match `#62289602`) | [`0x9c9cD521df417097642BB2c257Ad5E8aFFbA218F`](https://testnet.bscscan.com/address/0x9c9cD521df417097642BB2c257Ad5E8aFFbA218F) · [Sourcify](https://repo.sourcify.dev/97/0x9c9cD521df417097642BB2c257Ad5E8aFFbA218F) |
+| `VeilBooks` (Immutable, Sourcify Verified Match `#62289602`) | [`0x9c9cD521df417097642BB2c257Ad5E8aFFbA218F`](https://testnet.bscscan.com/address/0x9c9cD521df417097642BB2c257Ad5E8aFFbA218F) · [Sourcify](https://repo.sourcify.dev/97/0x9c9cD521df417097642BB2c257Ad5E8aFFbA218F) |
 | `cUSDCMock` (ERC-7984 wrapper, 6 decimals) | [`0xbD875FBC6048461f703691793049Da082CeF9e78`](https://testnet.bscscan.com/address/0xbD875FBC6048461f703691793049Da082CeF9e78) |
 | `USDCMock` (ERC-20 underlying, public `mint`) | [`0xf468c93b4f9c5fc72698d0674b7c5c61ced124dc`](https://testnet.bscscan.com/address/0xf468c93b4f9c5fc72698d0674b7c5c61ced124dc) |
 | `WrappersRegistry` | [`0x84c5B9669b1BA109D31096c64AFEF1473Ac4Db43`](https://testnet.bscscan.com/address/0x84c5B9669b1BA109D31096c64AFEF1473Ac4Db43) |

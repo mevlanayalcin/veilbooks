@@ -4,7 +4,7 @@
 - **VeilBooks Contract:** `0x9c9cD521df417097642BB2c257Ad5E8aFFbA218F`
 - **Deployer EOA:** `0x61c12E916f3Cf791e3463d33B2419971888b0ca5`
 - **Deploy Tx:** `0xcd624b4020a063006735442588d05b99f611b6ee1fe256a7cefb40b8cc183493` (Block `148877069`, `3,776,436` gas)
-- **Sourcify Full Match:** `matchId = 62289602` (`creationMatch = match`, `runtimeMatch = match`) — https://repo.sourcify.dev/97/0x9c9cD521df417097642BB2c257Ad5E8aFFbA218F
+- **Sourcify Verified Match:** `matchId = 62289602` (`match = match`, `creationMatch = match`, `runtimeMatch = match`) — https://repo.sourcify.dev/97/0x9c9cD521df417097642BB2c257Ad5E8aFFbA218F
 - **Live Web Demo:** https://mevlanayalcin.github.io/veilbooks/
 - **Underlying ERC-20 (`USDCMock`):** `0xf468c93b4f9c5fc72698d0674b7c5c61ced124dc`
 - **Confidential Wrapper (`cUSDCMock`, ERC-7984):** `0xbD875FBC6048461f703691793049Da082CeF9e78`
@@ -45,7 +45,7 @@ VeilBooks is verified live on BSC Testnet across **both** positive and negative 
 ## Independent Judge Verification Commands
 
 ```bash
-# 1. Verify Sourcify Full Match
+# 1. Verify Sourcify Match (creationMatch=match, runtimeMatch=match)
 curl -s https://sourcify.dev/server/v2/contract/97/0x9c9cD521df417097642BB2c257Ad5E8aFFbA218F
 
 # 2. Verify live on-chain state & dual KMS solvency proofs via smoke.mjs

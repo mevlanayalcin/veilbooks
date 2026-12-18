@@ -9,7 +9,7 @@ export const CUSDC_ADDRESS = "0xbD875FBC6048461f703691793049Da082CeF9e78" as Add
 export const USDC_ADDRESS = "0xf468c93b4f9c5fc72698d0674b7c5c61ced124dc" as Address;
 export const RELAYER_URL = "https://relayer.testnet.zama.org";
 
-/** Live VeilBooks deployment on BSC Testnet 97 (Sourcify full match #62289602). */
+/** Live VeilBooks deployment on BSC Testnet 97 (Sourcify verified match #62289602). */
 export const DEFAULT_VEILBOOKS_ADDRESS = "0x9c9cD521df417097642BB2c257Ad5E8aFFbA218F" as Address;
 
 const configured = (import.meta.env.VITE_VEILBOOKS_ADDRESS ?? "").trim();
@@ -19,7 +19,7 @@ export const VEILBOOKS_ADDRESS: Address = /^0x[0-9a-fA-F]{40}$/.test(configured)
   ? (configured as Address)
   : DEFAULT_VEILBOOKS_ADDRESS;
 
-/** Sourcify full match (creation + runtime) for the deployed bytecode. */
+/** Sourcify verified match (creationMatch=match + runtimeMatch=match) for the deployed bytecode. */
 export const SOURCIFY_URL = "https://repo.sourcify.dev/97/0x9c9cD521df417097642BB2c257Ad5E8aFFbA218F";
 export const SOURCIFY_MATCH_ID = "62289602";
 
@@ -57,7 +57,7 @@ export const LIVE_PROOF_TXS: readonly LiveProofTx[] = [
     hash: "0xcd624b4020a063006735442588d05b99f611b6ee1fe256a7cefb40b8cc183493",
     block: DEPLOY_BLOCK,
     gasUsed: 3_776_436,
-    note: "Bytecode identical to src/VeilBooks.sol — Sourcify full match #62289602 on creation and runtime.",
+    note: "Bytecode verified against src/VeilBooks.sol — Sourcify match #62289602 (creationMatch + runtimeMatch).",
   },
   {
     step: 2,

@@ -126,7 +126,7 @@ export function Header() {
             className="inline-flex items-center gap-1 rounded border border-teal-400/40 bg-teal-400/10 px-1.5 py-0.5 font-ledger text-[10px] text-teal-400 transition-colors hover:border-teal-400/70"
             title="Sourcify verified source: creation and runtime bytecode both match"
           >
-            Sourcify Full Match #{SOURCIFY_MATCH_ID}
+            Sourcify Match #{SOURCIFY_MATCH_ID}
             <ExternalLink size={9} />
           </a>
           {wrongChain ? (

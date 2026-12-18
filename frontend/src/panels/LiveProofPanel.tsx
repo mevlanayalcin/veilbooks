@@ -445,7 +445,7 @@ export function LiveProofPanel({ onNavigate }: { onNavigate: (tab: "faucet" | "t
             <span className="font-ledger text-slate-100"> 2,864,000</span> handle depth, below 20,000,000 and 5,000,000 caps.
           </SecurityCard>
           <SecurityCard icon={<FileCheck2 size={14} className="text-teal-400" />} title="20/20 + Sourcify">
-            All 20 Foundry FHEVM tests pass (including multi-org custody conservation fuzzing and 1–5 employee HCU matrix). Bytecode has Sourcify full match
+            All 20 Foundry FHEVM tests pass (including multi-org custody conservation fuzzing and 1–5 employee HCU matrix). Bytecode has Sourcify verified match
             <a href={SOURCIFY_URL} target="_blank" rel="noreferrer" className="ml-1 text-teal-400 underline underline-offset-2">
               #{SOURCIFY_MATCH_ID}
             </a>.

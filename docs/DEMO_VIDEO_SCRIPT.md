@@ -1,12 +1,12 @@
 # VeilBooks — Live Demo Video Script (≤ 2:45)
 
-**Setup**: Open the live deployed demo at `https://mevlanayalcin.github.io/veilbooks/` (default tab: **Live BSC Proof**, zero wallet needed) alongside `testnet.bscscan.com/address/0x9c9cD521df417097642BB2c257Ad5E8aFFbA218F` and Sourcify Full Match `#62289602`.
+**Setup**: Open the live deployed demo at `https://mevlanayalcin.github.io/veilbooks/` (default tab: **Live BSC Proof**, zero wallet needed) alongside `testnet.bscscan.com/address/0x9c9cD521df417097642BB2c257Ad5E8aFFbA218F` and Sourcify Verified Match `#62289602`.
 
 ---
 
 ### 0:00–0:25 — Problem & Live Deployment Proof (Header + Tab 1: Live BSC Proof)
 - "Public chains expose every salary, bonus, treasury balance and contractor bid. VeilBooks keeps settlement rails public on BNB Smart Chain Testnet while moving the books into Zama FHEVM ciphertexts backed by real ERC-7984 `cUSDCMock` custody."
-- Highlight Header badges: **BSC Testnet · 97**, live `VeilBooks` (`0x9c9c...218F`), `cUSDCMock`, and **Sourcify Full Match `#62289602`**.
+- Highlight Header badges: **BSC Testnet · 97**, live `VeilBooks` (`0x9c9c...218F`), `cUSDCMock`, and **Sourcify Verified Match `#62289602`**.
 - Show the **Live Chain Telemetry** strip reading live RPC state with no wallet connected: `orgCount = 1`, `rfpCount = 2`, **Batch #0 (`SOLVENT · KMS VERIFIED`)**, **Batch #1 (`INSOLVENT NO-OP · KMS`)**, **RFP #1 (`AWARDED & SETTLED`)**, and **RFP #2 (`FAIL-CLOSED · 0 ESCROW`)**.
 
 ### 0:25–1:05 — Public Settlement vs Private Books & 18 Live BSC Testnet Txs

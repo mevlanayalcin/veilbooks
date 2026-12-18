@@ -4,7 +4,7 @@
 
 VeilBooks is now live & verified on BNB Smart Chain Testnet (chainId 97):
 
-• Contract: `0x9c9cD521df417097642BB2c257Ad5E8aFFbA218F` (Sourcify Full Match `#62289602`)
+• Contract: `0x9c9cD521df417097642BB2c257Ad5E8aFFbA218F` (Sourcify Verified Match `#62289602`)
 • Live Web Demo (wallet-free live RPC proof tab): https://mevlanayalcin.github.io/veilbooks/
 • 18 live BSC Testnet FHEVM txs, including BOTH Zama KMS solvency proofs:
   - Epoch 0 solvent=true: https://testnet.bscscan.com/tx/0x63377162472207deae2d0ba37df4a8d69feea1f21866db5f4ae778569384c4bb
