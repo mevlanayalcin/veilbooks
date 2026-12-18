@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useState, type KeyboardEvent } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { WagmiProvider } from "wagmi";
 import { ZamaProvider } from "@zama-fhe/react-sdk";
-import { BookOpen, Building2, Gavel, ReceiptText, ScanEye, X } from "lucide-react";
+import { BookOpen, Building2, Gavel, ReceiptText, ScanEye, ShieldCheck, X } from "lucide-react";
 import { wagmiConfig, zamaConfig } from "./config/chain";
 import { AppProvider, useApp } from "./state/app";
 import { Header } from "./components/Header";
@@ -11,6 +11,7 @@ import { TreasuryPanel } from "./panels/TreasuryPanel";
 import { PayslipPanel } from "./panels/PayslipPanel";
 import { RfpPanel } from "./panels/RfpPanel";
 import { AuditorPanel } from "./panels/AuditorPanel";
+import { LiveProofPanel } from "./panels/LiveProofPanel";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -18,9 +19,10 @@ const queryClient = new QueryClient({
   },
 });
 
-type TabId = "faucet" | "treasury" | "payslips" | "rfp" | "auditor";
+type TabId = "proof" | "faucet" | "treasury" | "payslips" | "rfp" | "auditor";
 
 const TABS: { id: TabId; label: string; hint: string; icon: typeof BookOpen }[] = [
+  { id: "proof", label: "Live BSC Proof", hint: "on-chain · kms · rfp", icon: ShieldCheck },
   { id: "faucet", label: "Faucet & Shield", hint: "mint · approve · wrap", icon: BookOpen },
   { id: "treasury", label: "CFO Treasury & Payroll", hint: "fund · salaries · batch", icon: Building2 },
   { id: "payslips", label: "Employee Payslips", hint: "decrypt · claim · unwrap", icon: ReceiptText },
@@ -81,22 +83,45 @@ function Toasts() {
 
 function Shell() {
   const { mode } = useApp();
-  const [tab, setTab] = useState<TabId>("faucet");
+  const [tab, setTab] = useState<TabId>("proof");
+
+  const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    let nextIndex: number | null = null;
+    if (event.key === "ArrowRight") nextIndex = (index + 1) % TABS.length;
+    if (event.key === "ArrowLeft") nextIndex = (index - 1 + TABS.length) % TABS.length;
+    if (event.key === "Home") nextIndex = 0;
+    if (event.key === "End") nextIndex = TABS.length - 1;
+    if (nextIndex === null) return;
+    event.preventDefault();
+    const nextTab = TABS[nextIndex].id;
+    setTab(nextTab);
+    document.getElementById(`tab-${nextTab}`)?.focus();
+  };
 
   return (
     <div className="flex min-h-screen flex-col">
       <Header />
       <div className="border-b border-ink-700/80 bg-ink-900/40">
-        <nav className="mx-auto flex max-w-[1280px] gap-1 overflow-x-auto px-5">
-          {TABS.map((item) => {
+        <nav
+          className="mx-auto flex max-w-[1280px] gap-1 overflow-x-auto px-5"
+          role="tablist"
+          aria-label="VeilBooks workspaces"
+        >
+          {TABS.map((item, index) => {
             const Icon = item.icon;
             const active = tab === item.id;
             return (
               <button
                 key={item.id}
+                id={`tab-${item.id}`}
                 type="button"
+                role="tab"
+                aria-selected={active}
+                aria-controls={`panel-${item.id}`}
+                tabIndex={active ? 0 : -1}
                 onClick={() => setTab(item.id)}
-                className={`group relative flex shrink-0 items-center gap-2 px-3 py-2.5 text-[12.5px] transition-colors ${
+                onKeyDown={(event) => handleTabKeyDown(event, index)}
+                className={`group relative flex shrink-0 items-center gap-2 px-3 py-2.5 text-[12.5px] transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-gold-400 ${
                   active ? "text-gold-400" : "text-slate-veil hover:text-slate-100"
                 }`}
               >
@@ -112,7 +137,13 @@ function Shell() {
         </nav>
       </div>
 
-      <main className="mx-auto w-full max-w-[1280px] flex-1 px-5 py-5">
+      <main
+        id={`panel-${tab}`}
+        role="tabpanel"
+        aria-labelledby={`tab-${tab}`}
+        className="mx-auto w-full max-w-[1280px] flex-1 px-4 py-5 sm:px-5"
+      >
+        {tab === "proof" ? <LiveProofPanel onNavigate={setTab} /> : null}
         {tab === "faucet" ? <FaucetPanel /> : null}
         {tab === "treasury" ? <TreasuryPanel /> : null}
         {tab === "payslips" ? <PayslipPanel /> : null}

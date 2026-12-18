@@ -140,15 +140,6 @@ function LiveAuditor() {
     }
   };
 
-  if (!VEILBOOKS_ADDRESS) {
-    return (
-      <div className="space-y-4">
-        <SectionHeader step="tab 5" title="Auditor & selective visibility inspector" />
-        <Note tone="gold">Configure VITE_VEILBOOKS_ADDRESS, or switch to the walkthrough.</Note>
-      </div>
-    );
-  }
-
   const data = snapshot.data ?? null;
   const rows: TransparencyRow[] = data
     ? [
@@ -202,7 +193,7 @@ function LiveAuditor() {
   return (
     <div className="space-y-4">
       <SectionHeader
-        step="tab 5"
+        step="tab 6"
         title="Auditor & selective visibility inspector"
         description="Everything below is the same chain state seen through two lenses: what an explorer can prove, and what the ACL lets this wallet decrypt. A denial is a result, not an error."
         aside={<Badge tone="gold">ACL enforced by the relayer</Badge>}

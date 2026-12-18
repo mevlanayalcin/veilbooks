@@ -367,22 +367,10 @@ function LiveTreasury() {
     if (outcome) notify("Withheld reserve settled to the tax vault and reset to encrypted zero.", "success");
   };
 
-  if (!VEILBOOKS_ADDRESS) {
-    return (
-      <div className="space-y-4">
-        <SectionHeader step="tab 2" title="CFO treasury & payroll" />
-        <Note tone="gold">
-          This build has no VeilBooks address. Deploy with <span className="font-ledger">forge script script/DeployVeilBooks.s.sol {"--account <keystore>"} --rpc-url $BSC_TESTNET_RPC --broadcast</span> and
-          rebuild with <span className="font-ledger">VITE_VEILBOOKS_ADDRESS=0x…</span>, or switch to the Interactive FHE Walkthrough in the header.
-        </Note>
-      </div>
-    );
-  }
-
   return (
     <div className="space-y-4">
       <SectionHeader
-        step="tab 2"
+        step="tab 3"
         title="CFO treasury & payroll"
         description="Treasury custody, encrypted salaries, homomorphic batch payroll with branchless solvency gating, and the selective-disclosure controls an auditor needs."
         aside={

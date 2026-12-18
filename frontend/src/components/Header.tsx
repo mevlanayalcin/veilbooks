@@ -1,7 +1,13 @@
 import { useAccount, useConnect, useDisconnect, useSwitchChain } from "wagmi";
 import { bscTestnet } from "wagmi/chains";
 import { ExternalLink, FlaskConical, Radio, Wallet } from "lucide-react";
-import { bscscanAddress, CUSDC_ADDRESS, VEILBOOKS_ADDRESS } from "../config/contracts";
+import {
+  bscscanAddress,
+  CUSDC_ADDRESS,
+  SOURCIFY_MATCH_ID,
+  SOURCIFY_URL,
+  VEILBOOKS_ADDRESS,
+} from "../config/contracts";
 import { shortAddress } from "../lib/format";
 import { describeError } from "../lib/errors";
 import { Badge, Btn } from "./ui";
@@ -101,6 +107,7 @@ export function Header() {
                 variant="primary"
                 loading={isPending}
                 onClick={handleConnect}
+                id="wallet-connect"
                 title={injectedConnector ? "Connect an injected wallet" : "No injected wallet detected"}
               >
                 <Wallet size={12} /> Connect wallet
@@ -111,11 +118,17 @@ export function Header() {
 
         <div className="flex flex-wrap items-center gap-2">
           <ContractLink label="cUSDCMock" address={CUSDC_ADDRESS} />
-          {VEILBOOKS_ADDRESS ? (
-            <ContractLink label="VeilBooks" address={VEILBOOKS_ADDRESS} />
-          ) : (
-            <Badge tone="gold">VeilBooks address not configured for this build</Badge>
-          )}
+          <ContractLink label="VeilBooks" address={VEILBOOKS_ADDRESS} />
+          <a
+            href={SOURCIFY_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1 rounded border border-teal-400/40 bg-teal-400/10 px-1.5 py-0.5 font-ledger text-[10px] text-teal-400 transition-colors hover:border-teal-400/70"
+            title="Sourcify verified source: creation and runtime bytecode both match"
+          >
+            Sourcify Full Match #{SOURCIFY_MATCH_ID}
+            <ExternalLink size={9} />
+          </a>
           {wrongChain ? (
             <button
               type="button"

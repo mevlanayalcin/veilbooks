@@ -72,7 +72,8 @@ if [ -n "${REMOTE_HOST}" ]; then
   echo "[verify_remote] Running Foundry build + FHEVM tests and Vite build on ${REMOTE_HOST}..."
   ssh -o ConnectTimeout=10 "${REMOTE_HOST}" "bash -lc '
     set -euo pipefail
-    export PATH=\"\$HOME/.foundry/bin:\$HOME/.local/node/bin:\$PATH\"
+    NVM_BIN=\$(ls -d \"\$HOME\"/.nvm/versions/node/*/bin 2>/dev/null | tail -n 1 || true)
+    export PATH=\"\$HOME/.foundry/bin:\${NVM_BIN:+\$NVM_BIN:}\$HOME/.local/node/bin:\$PATH\"
     cd \"${REMOTE_DIR}\"
     REMOTE_DIGEST=\$(find . -type f -not -path \"./.git/*\" -not -path \"./node_modules/*\" -not -path \"./dependencies/*\" -not -path \"./out/*\" -not -path \"./cache/*\" -not -path \"./broadcast/*\" -not -path \"./frontend/node_modules/*\" -not -path \"./frontend/dist/*\" -not -path \"./runs/*\" -not -name \".env\" -not -name \".env.*\" -not -name \"*.key\" -not -name \"deployer.json\" | cut -c3- | LC_ALL=C sort | while IFS= read -r f; do sha256sum \"\$f\"; done | sha256sum | cut -d\" \" -f1)
     echo \"[verify_remote] Remote tree sha256=\${REMOTE_DIGEST}\"

@@ -87,6 +87,7 @@ export function Btn({
   type = "button",
   title,
   className = "",
+  id,
 }: {
   children: ReactNode;
   onClick?: () => void;
@@ -96,6 +97,7 @@ export function Btn({
   type?: "button" | "submit";
   title?: string;
   className?: string;
+  id?: string;
 }) {
   return (
     <button
@@ -103,6 +105,7 @@ export function Btn({
       onClick={onClick}
       disabled={disabled || loading}
       title={title}
+      id={id}
       className={`inline-flex items-center justify-center gap-1.5 rounded-md border px-3 py-1.5 text-[12.5px] font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-70 ${buttonClasses[variant]} ${className}`}
     >
       {loading ? <span className="h-3 w-3 animate-spin rounded-full border border-current border-t-transparent" /> : null}

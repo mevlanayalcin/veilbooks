@@ -122,7 +122,7 @@ function LiveFaucet() {
   return (
     <div className="space-y-4">
       <SectionHeader
-        step="tab 1"
+        step="tab 2"
         title="Faucet & shield"
         description="USDCMock is a public ERC-20 with an open mint. Shielding wraps it into the ERC-7984 cUSDCMock, after which the balance exists only as a ciphertext handle on chain."
         aside={<Badge tone="gold">6 decimals · rate 1:1</Badge>}

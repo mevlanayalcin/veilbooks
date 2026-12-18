@@ -202,19 +202,10 @@ function LivePayslips() {
     if (outcome) notify("Your payslip for that epoch is now readable by the auditor — and only that epoch.", "success");
   };
 
-  if (!VEILBOOKS_ADDRESS) {
-    return (
-      <div className="space-y-4">
-        <SectionHeader step="tab 3" title="Employee payslips & claim" />
-        <Note tone="gold">Configure VITE_VEILBOOKS_ADDRESS, or switch to the walkthrough.</Note>
-      </div>
-    );
-  }
-
   return (
     <div className="space-y-4">
       <SectionHeader
-        step="tab 3"
+        step="tab 4"
         title="Employee payslips & claim"
         description="Decrypt your own salary, withholding and per-epoch payslips, claim into the confidential token, and unwrap back to the public stablecoin."
         aside={address ? <Badge tone="muted">{shortAddress(address)}</Badge> : <Badge tone="rust">wallet not connected</Badge>}

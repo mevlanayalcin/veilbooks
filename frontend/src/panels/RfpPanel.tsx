@@ -149,19 +149,10 @@ function LiveRfp() {
     if (outcome) notify("Escrow settled to the winning vendor.", "success");
   };
 
-  if (!VEILBOOKS_ADDRESS) {
-    return (
-      <div className="space-y-4">
-        <SectionHeader step="tab 4" title="Sealed-bid vendor RFPs" />
-        <Note tone="gold">Configure VITE_VEILBOOKS_ADDRESS, or switch to the walkthrough.</Note>
-      </div>
-    );
-  }
-
   return (
     <div className="space-y-4">
       <SectionHeader
-        step="tab 4"
+        step="tab 5"
         title="Sealed-bid vendor RFPs"
         description="Procurement without a leaked price list: bids are encrypted at submission, compared to the ceiling and the treasury homomorphically, and only the awarded amount is ever reserved."
         aside={<Badge tone="gold">escrow in cUSDCMock</Badge>}
